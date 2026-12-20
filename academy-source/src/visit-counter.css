@@ -1,0 +1,26 @@
+.visit-brand-group{display:flex;align-items:center;gap:12px;min-width:0}
+.visit-count{flex:none;color:#bdbab3;font-variant-numeric:tabular-nums;max-width:190px}
+.visit-count dl{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:0}
+.visit-count dl>div{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+.visit-count dl>div+div{border-left:1px solid #615d56;padding-left:6px}
+.visit-count dt{font-size:9px;font-weight:600;line-height:1.15}
+.visit-count dd{margin:0;color:#f7f4ed;font-size:12px;font-weight:700;line-height:1.15}
+.visit-count p{margin:3px 0 0;font-size:9px;line-height:1.14;white-space:nowrap}
+@media(max-width:540px){
+ .header>.shell{gap:6px}
+ .header .brand{font-size:17px}
+ .visit-brand-group{gap:7px}
+ .visit-count{max-width:102px}
+ .visit-count dl{gap:2px 4px}
+ .visit-count dl>div{gap:2px}
+ .visit-count dl>div+div{padding-left:4px}
+ .visit-count dt,.visit-count p{font-size:8px}
+ .visit-count dd{font-size:11px}
+}
+@media(max-width:370px){
+ .header .brand{font-size:15px;gap:6px}
+ .header .brand small{font-size:9px;margin-top:3px}
+ .header .brand .logo{width:54px;height:38px}
+ .header .menu-toggle{gap:5px;padding-left:5px}
+ .visit-count{max-width:90px}
+}

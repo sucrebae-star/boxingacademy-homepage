@@ -7,6 +7,7 @@ import RecordSystem from './components/RecordSystem.jsx';
 import Philosophy from './components/Philosophy.jsx';
 import WebUpdateNotice from './components/WebUpdateNotice.jsx';
 import PressCarousel from './components/PressCarousel.jsx';
+import VisitCounter from './components/VisitCounter.jsx';
 import {parseRoute,motionBehavior} from './navigation.mjs';
 import {classPhotoForScene,reconstructionCaption} from './jeonju-class-photos.mjs';
 const isProduction=globalThis.__SITE_MODE__==='production';
@@ -37,7 +38,8 @@ function Header({page}) {
  useEffect(()=>setOpen(false),[page]);
  useEffect(()=>{const wide=matchMedia('(min-width:1001px)');const closeWide=()=>{if(wide.matches)setOpen(false)};wide.addEventListener('change',closeWide);return()=>wide.removeEventListener('change',closeWide)},[]);
  useEffect(()=>{if(!open)return;const handle=e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();setOpen(false);menu.current?.focus()}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle)},[open]);
- return <header className="header"><div className="shell flex items-center justify-between"><a className="brand" href="#home"><Logo/><span>복싱사관학교<small>{branches[page]?.name||'BOXING ACADEMY'}</small></span></a><nav className="desktop-nav" aria-label="주 메뉴">{[['home','지점 선택'],['yeoksam','역삼본점'],['jeonju','전주효천관'],['collaboration','협업문의']].map(([id,label])=><a key={id} href={'#'+id} aria-current={page===id?'page':undefined}>{label}</a>)}</nav>{!isProduction&&<span className="preview-label">오프라인 시연본</span>}<button ref={menu} className="menu-toggle" aria-label={open?'메뉴 닫기':'메뉴 열기'} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>setOpen(!open)}>{open?'닫기':'메뉴'} <span aria-hidden="true">{open?'×':'≡'}</span></button></div><nav hidden={!open} id="mobile-nav" className="mobile-nav shell" aria-label="모바일 메뉴">{[['home','지점 선택'],['yeoksam','역삼본점'],['jeonju','전주효천관'],['collaboration','협업문의']].map(([id,label])=><a key={id} href={'#'+id} aria-current={page===id?'page':undefined} onClick={()=>setOpen(false)}>{label}{arrow}</a>)}</nav></header>
+ const brand=<a className="brand" href="#home"><Logo/><span>복싱사관학교<small>{branches[page]?.name||'BOXING ACADEMY'}</small></span></a>;
+ return <header className="header"><div className="shell flex items-center justify-between">{isProduction?<div className="visit-brand-group">{brand}<VisitCounter/></div>:brand}<nav className="desktop-nav" aria-label="주 메뉴">{[['home','지점 선택'],['yeoksam','역삼본점'],['jeonju','전주효천관'],['collaboration','협업문의']].map(([id,label])=><a key={id} href={'#'+id} aria-current={page===id?'page':undefined}>{label}</a>)}</nav>{!isProduction&&<span className="preview-label">오프라인 시연본</span>}<button ref={menu} className="menu-toggle" aria-label={open?'메뉴 닫기':'메뉴 열기'} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>setOpen(!open)}>{open?'닫기':'메뉴'} <span aria-hidden="true">{open?'×':'≡'}</span></button></div><nav hidden={!open} id="mobile-nav" className="mobile-nav shell" aria-label="모바일 메뉴">{[['home','지점 선택'],['yeoksam','역삼본점'],['jeonju','전주효천관'],['collaboration','협업문의']].map(([id,label])=><a key={id} href={'#'+id} aria-current={page===id?'page':undefined} onClick={()=>setOpen(false)}>{label}{arrow}</a>)}</nav></header>
 }
 const project=([lon,lat])=>[(lon-124.5)*94,(39.2-lat)*94];
 const polygons=geography.feature.geometry.type==='Polygon'?[geography.feature.geometry.coordinates]:geography.feature.geometry.coordinates;
